@@ -1,0 +1,5 @@
+api/
+node_modules/
+_site/
+go.work
+*.go

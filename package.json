@@ -1,0 +1,23 @@
+{
+  "name": "blogfolio",
+  "version": "1.0.0",
+  "description": "Portfolio and blog with 11ty, Sass, TS, and Go",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "NODE_ENV=production eleventy",
+    "backend": "go run api/main.go",
+    "dev": "npm run start & npm run backend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.2"
+  },
+  "devDependencies": {
+    "esbuild-wasm": "^0.27.3",
+    "sass": "^1.97.3"
+  }
+}
