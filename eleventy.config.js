@@ -38,6 +38,7 @@ export default function (eleventyConfig) {
 
   // General Settings
   eleventyConfig.addWatchTarget("./src/assets/");
+  eleventyConfig.addWatchTarget("./src/assets/scss/");
   eleventyConfig.addPassthroughCopy("src/assets/");
 
   // Shortcodes
