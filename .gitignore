@@ -1,28 +1,30 @@
 # 1. ELEVENTY & NODE
 node_modules/
-_site/                  # The 11ty output folder
-.cache/                 # 11ty cache
-.env                    # Private environment variables (e.g. API keys)
-package-lock.json       # (Optional) If you prefer to rebuild every time
+_site/
+_site
+site/
+.cache/
+.env
+package-lock.json
 npm-debug.log*
 
 # 2. GO BACKEND
-api/api                 # The compiled Go binary (if named 'api')
-*.exe                   # Compiled Go binaries (Windows)
+api/api
+*.exe
 *.dll
 *.so
-*.dylib                 # Compiled Go binaries (Mac)
-api/vendor/             # If you use 'go mod vendor'
-api/debug               # Delve debug binary
+*.dylib
+api/vendor/
+api/debug
 
 # 3. FRONTEND ASSETS & SASS
-.sass-cache/            # Old Sass cache
-*.css.map               # Source maps (usually not needed in production)
-*.js.map                # JS Source maps
+.sass-cache/
+*.css.map
+*.js.map
 
 # 4. OS & IDE JUNK
-.DS_Store               # Mac specific
-Thumbs.db               # Windows specific
-.vscode/                # VS Code settings
-.idea/                  # JetBrains / GoLand settings
-*.swp                   # Vim swap files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

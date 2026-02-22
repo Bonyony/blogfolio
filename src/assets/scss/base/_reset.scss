@@ -1,17 +1,20 @@
+// This reset file initially taken from: https://piccalil.li/blog/a-more-modern-css-reset/
+
+/* Box sizing rules */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Prevent font size inflation on mobile (iOS Safari) */
+/* Prevent font size inflation */
 html {
   -moz-text-size-adjust: none;
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
 }
 
-/* 3. Remove default margin for common elements */
+/* Remove default margin in favour of better control in authored CSS */
 body,
 h1,
 h2,
@@ -23,64 +26,33 @@ blockquote,
 dl,
 dd {
   margin-block-end: 0;
-  margin: 0;
 }
 
-/* 4. Remove list styles on ul, ol elements with a list role */
-ul[role="list"],
-ol[role="list"] {
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul,
+ol {
+  all: unset;
   list-style: none;
 }
 
-/* 5. Set core root defaults */
-html:focus-within {
-  scroll-behavior: smooth;
-}
-
-/* 6. Set core body defaults */
+/* Set core body defaults */
 body {
   min-height: 100vh;
   line-height: 1.5;
-  text-rendering: optimizeSpeed;
-  -webkit-font-smoothing: antialiased;
-  font-family: $font-main;
-  background-color: $light;
-  color: $dark;
 }
 
-/* 7. A elements that don't have a class get default styles */
-a:not([class]) {
-  text-decoration-skip-ink: auto;
-}
-
-/* 8. Make images easier to work with */
-img,
-picture,
-svg {
-  max-width: 100%;
-  display: block;
-}
-
-/* 9. Inherit fonts for inputs and buttons */
-input,
-button,
-textarea,
-select {
-  font: inherit;
-}
-
-/* 10. Avoid text overflows */
-p,
+/* Set shorter line heights on headings and interactive elements */
 h1,
 h2,
 h3,
 h4,
-h5,
-h6 {
-  overflow-wrap: break-word;
+button,
+input,
+label {
+  line-height: 1.1;
 }
 
-/* 11. Balance text wrapping on headings for better aesthetics */
+/* Balance text wrapping on headings */
 h1,
 h2,
 h3,
@@ -88,18 +60,34 @@ h4 {
   text-wrap: balance;
 }
 
-/* 12. Remove all animations, transitions and smooth scroll for people that prefer not to see them */
-@media (prefers-reduced-motion: reduce) {
-  html:focus-within {
-    scroll-behavior: auto;
-  }
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* Make images easier to work with */
+img,
+picture {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Make sure textareas without a rows attribute are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
 }

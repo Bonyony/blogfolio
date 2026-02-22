@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% include "partials/head/basehead.html" %}
+  </head>
+
+  <body>
+    <header class="site-header">{% include "partials/nav/nav.html" %}</header>
+
+    <main>
+      {# This is where page content is injected #} {{ content | safe }}
+    </main>
+
+    <script src="/assets/js/main.js"></script>
+  </body>
+</html>

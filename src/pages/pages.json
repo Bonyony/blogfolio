@@ -1,0 +1,4 @@
+{
+  "layout": "layouts/base.html",
+  "permalink": "{{ page.filePathStem | replace('/pages/', '/') }}/"
+}

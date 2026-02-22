@@ -38,12 +38,18 @@ export default function (eleventyConfig) {
 
   // General Settings
   eleventyConfig.addWatchTarget("./src/assets/");
-  eleventyConfig.setTemplateFormats("html,liquid,njk");
+  eleventyConfig.addPassthroughCopy("src/assets/");
+
+  // Shortcodes
+  eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 
   return {
     dir: {
       input: "src",
       output: "_site",
     },
+    templateFormats: ["md", "njk", "html", "liquid"],
+    markdownTemplateEngine: "njk",
+    htmlTemplateEngine: "njk",
   };
 }
